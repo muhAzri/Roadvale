@@ -1,0 +1,76 @@
+/* Lambda Interactive light palette, system fonts, no external requests. */
+:root {
+	--surface: #ffffff;
+	--mist: #f4f6fb;
+	--ink: #12163a;
+	--ink-muted: #5b6285;
+	--line: #e3e7f2;
+	--brand: #3b5bff;
+	--brand-strong: #2a44d6;
+	--brand-soft: #e8ecff;
+	color-scheme: light;
+}
+* {
+	box-sizing: border-box;
+}
+body {
+	margin: 0;
+	background: var(--mist);
+	color: var(--ink);
+	font: 17px/1.6 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+	-webkit-font-smoothing: antialiased;
+}
+a {
+	color: var(--brand-strong);
+}
+a:focus-visible {
+	outline: 3px solid var(--brand);
+	outline-offset: 2px;
+	border-radius: 4px;
+}
+img {
+	max-width: 100%;
+	height: auto;
+}
+.wrap {
+	width: min(1040px, 100% - 40px);
+	margin-inline: auto;
+}
+.top {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 18px 0;
+}
+.brand {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	color: var(--ink);
+	font-weight: 700;
+	text-decoration: none;
+}
+.top nav a {
+	font-size: 15px;
+	font-weight: 600;
+	text-decoration: none;
+}
+.card {
+	background: var(--surface);
+	border-radius: 16px;
+	padding: 24px;
+}
+footer {
+	border-top: 1px solid var(--line);
+	margin-top: 64px;
+	padding: 24px 0 40px;
+	color: var(--ink-muted);
+	font-size: 14px;
+}
+footer .wrap {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px 24px;
+	justify-content: space-between;
+}

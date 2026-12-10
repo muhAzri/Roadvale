@@ -1,0 +1,271 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { CONTACT_EMAIL, DEVELOPER, GAME_TITLE } from '../config';
+
+const updated = 'December 10, 2026';
+const sections = [
+	['who', 'Who we are'],
+	['short', 'The short version'],
+	['collect', 'Information we collect and how it is used'],
+	['why', 'Why we use your information'],
+	['third', 'Third-party services'],
+	['ads', 'Advertising and tracking choices'],
+	['keep', 'How long we keep data'],
+	['share', 'Sharing your information'],
+	['rights', 'Your rights and choices'],
+	['children', 'Children'],
+	['transfers', 'International transfers'],
+	['security', 'Security'],
+	['changes', 'Changes to this policy'],
+	['contact', 'Contact'],
+];
+const number = (id: string) => sections.findIndex(([key]) => key === id) + 1;
+const heading = (id: string) => `${number(id)}. ${sections[number(id) - 1][1]}`;
+---
+
+<Layout title={`Privacy Policy · ${GAME_TITLE}`} description={`How ${GAME_TITLE} handles your information.`}>
+	<article class="wrap legal">
+		<h1>Privacy Policy</h1>
+		<p class="meta">{GAME_TITLE} · Last updated {updated}</p>
+
+		<nav aria-label="Contents" class="card">
+			<ol>{sections.map(([id, title]) => <li><a href={`#${id}`}>{title}</a></li>)}</ol>
+		</nav>
+
+		<section id="who">
+			<h2>{heading('who')}</h2>
+			<p>
+				{DEVELOPER} ("we") publishes {GAME_TITLE} (the "Game") for iOS, iPadOS and Android. This policy explains
+				what information the Game handles and what choices you have. Questions go to
+				<a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+			</p>
+		</section>
+
+		<section id="short">
+			<h2>{heading('short')}</h2>
+			<ul>
+				<li>There is no account to create, and we do not ask for your name, email, contacts, photos or location.</li>
+				<li>Your game is saved on your own device.</li>
+				<li>Google services show optional ads and tell us about crashes, performance and how the Game is played.</li>
+				<li>Ads play only when you choose to watch one for a reward.</li>
+				<li>Purchases are handled by Apple or Google. We never see your payment details.</li>
+			</ul>
+		</section>
+
+		<section id="collect">
+			<h2>{heading('collect')}</h2>
+			<h3>Kept on your device</h3>
+			<p>
+				Your game progress, including the business name and license plates you type, your settings, and the
+				identifiers of purchases already delivered. We do not receive this file. Your device's own backup service
+				may include it.
+			</p>
+			<h3>Collected by services inside the Game</h3>
+			<ul>
+				<li>
+					<strong>Gameplay events</strong>, such as a rental completed, a car bought or an ad watched, with the
+					in-game amounts involved. Used to balance and improve the Game.
+				</li>
+				<li>
+					<strong>Crash and error reports</strong>: the error, recent in-game actions, device model and system
+					version. Used to fix problems.
+				</li>
+				<li>
+					<strong>Performance data</strong>: how long the Game takes to start and save, and basic information about
+					its network requests.
+				</li>
+				<li>
+					<strong>Identifiers and device information</strong>: an app instance identifier, language, country or
+					region derived from your IP address, and, for ads, your device's advertising identifier where you allow
+					it.
+				</li>
+			</ul>
+			<h3>Maps</h3>
+			<p>
+				The map shows towns in the game world and does not use your device's location. To draw it, your device
+				requests map images from Apple Maps on iOS, or from OpenStreetMap-based map servers on Android. Those
+				providers receive your IP address and the area requested.
+			</p>
+			<h3>Leaderboards</h3>
+			<p>
+				The leaderboard uses Apple Game Center or Google Play Games. If you are signed in, your player profile and
+				the number of rentals you have completed are shared with that service and shown to other players according
+				to your settings there. On Android, Play Games may sign you in automatically when the Game starts.
+			</p>
+			<h3>Purchases</h3>
+			<p>
+				Apple or Google process the payment. The Game receives the product bought and a transaction identifier so it
+				can give you what you paid for and restore it later.
+			</p>
+			<h3>When you write to us</h3>
+			<p>We receive your email address and whatever you include in your message.</p>
+		</section>
+
+		<section id="why">
+			<h2>{heading('why')}</h2>
+			<ul>
+				<li>To run the Game and deliver purchases (performing our agreement with you).</li>
+				<li>To keep it stable, secure and fair, and to improve it (our legitimate interests).</li>
+				<li>To show rewarded ads and, where the law requires it, only with your consent.</li>
+				<li>To answer you and to meet legal obligations.</li>
+			</ul>
+		</section>
+
+		<section id="third">
+			<h2>{heading('third')}</h2>
+			<ul>
+				<li>
+					<strong>Google AdMob and User Messaging Platform</strong> (ads and consent):
+					<a href="https://policies.google.com/technologies/partner-sites">how Google uses data</a>.
+				</li>
+				<li>
+					<strong>Google Firebase</strong> (Analytics, Crashlytics, Performance Monitoring):
+					<a href="https://firebase.google.com/support/privacy">privacy and security in Firebase</a>.
+				</li>
+				<li>
+					<strong>Apple</strong> (App Store, Game Center, Apple Maps):
+					<a href="https://www.apple.com/legal/privacy/">Apple's privacy policy</a>.
+				</li>
+				<li>
+					<strong>Google</strong> (Google Play, Play Games):
+					<a href="https://policies.google.com/privacy">Google's privacy policy</a>.
+				</li>
+				<li>
+					<strong>OpenStreetMap</strong> (map data and images on Android):
+					<a href="https://osmfoundation.org/wiki/Privacy_Policy">OSM Foundation privacy policy</a>.
+				</li>
+			</ul>
+		</section>
+
+		<section id="ads">
+			<h2>{heading('ads')}</h2>
+			<p>
+				Where required, such as in the European Economic Area, the United Kingdom and some US states, a consent
+				message appears before the first ad. Where it applies you can change your answer under
+				<strong>More → Ad privacy</strong> in the Game.
+			</p>
+			<ul>
+				<li>
+					iOS and iPadOS: the Game asks before tracking. Change it in Settings › Privacy &amp; Security › Tracking.
+				</li>
+				<li>Android: reset or delete your advertising ID in Settings › Privacy › Ads.</li>
+				<li>The "No ads" purchase gives ad rewards without showing ads.</li>
+			</ul>
+			<p>
+				If you decline, you can still watch ads and play; the ads are simply less tailored to you.
+			</p>
+		</section>
+
+		<section id="keep">
+			<h2>{heading('keep')}</h2>
+			<ul>
+				<li>On your device: until you delete the Game or clear its data.</li>
+				<li>Crash reports: kept by Google for about 90 days.</li>
+				<li>Analytics and performance data: for a limited period, generally up to 14 months.</li>
+				<li>Emails to us: as long as needed to help you.</li>
+			</ul>
+		</section>
+
+		<section id="share">
+			<h2>{heading('share')}</h2>
+			<p>
+				We do not sell your information for money. We share it with the providers listed above so the Game can work,
+				and when the law requires it or to protect rights and safety. Showing tailored ads can count as "sharing" or
+				"selling" under some US state laws; you can opt out using the choices in section {number('ads')}.
+			</p>
+		</section>
+
+		<section id="rights">
+			<h2>{heading('rights')}</h2>
+			<p>
+				Depending on where you live (for example under the GDPR in the EEA and UK, the CCPA/CPRA in California, the
+				LGPD in Brazil or the PDP Law in Indonesia) you may have the right to access, correct, delete or export your
+				data, to object to or restrict some processing, to withdraw consent and to complain to your data protection
+				authority.
+			</p>
+			<ul>
+				<li>Delete the data on your device by uninstalling the Game or clearing its data.</li>
+				<li>
+					To ask about data held by the services we use, email
+					<a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Because the Game has no accounts, we may need
+					details that help us find it, and some of it cannot be linked to a person at all.
+				</li>
+			</ul>
+		</section>
+
+		<section id="children">
+			<h2>{heading('children')}</h2>
+			<p>
+				The Game is not directed to children under 13 (or the higher age of digital consent where you live), and we
+				do not knowingly collect their personal information. If you believe a child has given us information, contact
+				us and we will delete it.
+			</p>
+		</section>
+
+		<section id="transfers">
+			<h2>{heading('transfers')}</h2>
+			<p>
+				The providers above process data in the United States and other countries. Where required, they use
+				safeguards such as standard contractual clauses.
+			</p>
+		</section>
+
+		<section id="security">
+			<h2>{heading('security')}</h2>
+			<p>
+				Data sent by these services is encrypted in transit. No method of storage or transmission is completely
+				secure.
+			</p>
+		</section>
+
+		<section id="changes">
+			<h2>{heading('changes')}</h2>
+			<p>We will post changes on this page and update the date above.</p>
+		</section>
+
+		<section id="contact">
+			<h2>{heading('contact')}</h2>
+			<p>{DEVELOPER}<br /><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
+		</section>
+	</article>
+</Layout>
+
+<style>
+	.legal {
+		max-width: 720px;
+		padding-top: 24px;
+	}
+	h1 {
+		margin: 0;
+		font-size: clamp(30px, 5vw, 44px);
+		line-height: 1.2;
+	}
+	.meta {
+		color: var(--ink-muted);
+		margin: 8px 0 24px;
+		font-size: 15px;
+	}
+	nav ol {
+		margin: 0;
+		columns: 2 240px;
+	}
+	section {
+		margin-top: 36px;
+		scroll-margin-top: 24px;
+	}
+	h2 {
+		font-size: 22px;
+		line-height: 1.35;
+		margin: 0 0 8px;
+	}
+	h3 {
+		font-size: 17px;
+		margin: 20px 0 4px;
+	}
+	p {
+		margin: 8px 0;
+	}
+	li {
+		margin-bottom: 6px;
+	}
+</style>

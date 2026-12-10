@@ -1,0 +1,136 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { APP_STORE_URL, DESCRIPTION, GAME_TITLE, PLAY_STORE_URL } from '../config';
+
+const features = [
+	{
+		title: 'Run the counter',
+		text: 'Read the warning signs before you hand over the keys. Take a deposit, offer delivery or say no.',
+	},
+	{
+		title: 'Grow your fleet',
+		text: 'Buy new or used, pay cash or finance, and keep every car serviced, insured and tracked.',
+	},
+	{
+		title: 'Go across America',
+		text: 'Start with one car in Maple Fork, win company contracts and open branches coast to coast.',
+	},
+];
+const shots = [
+	{ src: '/screens/orders.webp', alt: 'The Orders screen with the town map and a new rental request' },
+	{ src: '/screens/counter.webp', alt: 'Checking a customer at the counter' },
+	{ src: '/screens/dealer.webp', alt: 'The dealership with cars for sale' },
+];
+const stores = [
+	{ label: 'Download on the App Store', url: APP_STORE_URL },
+	{ label: 'Get it on Google Play', url: PLAY_STORE_URL },
+].filter((store) => store.url);
+---
+
+<Layout title={GAME_TITLE} description={DESCRIPTION}>
+	<section class="wrap hero">
+		<h1>From one car to a fleet across America</h1>
+		<p class="lead">{GAME_TITLE} puts you behind the rental desk.</p>
+		{
+			stores.length > 0 ? (
+				<p class="stores">
+					{stores.map((store) => (
+						<a class="button" href={store.url}>
+							{store.label}
+						</a>
+					))}
+				</p>
+			) : (
+				<p class="soon">Coming soon to iPhone, iPad and Android</p>
+			)
+		}
+		<p class="small">Free to play, with optional ads and in-app purchases.</p>
+	</section>
+
+	<section class="wrap shots" aria-label="Screenshots">
+		{shots.map((shot) => <img src={shot.src} alt={shot.alt} width="603" height="1311" loading="lazy" />)}
+	</section>
+
+	<section class="wrap features" aria-label="What you do">
+		{
+			features.map((feature) => (
+				<div class="card">
+					<h2>{feature.title}</h2>
+					<p>{feature.text}</p>
+				</div>
+			))
+		}
+	</section>
+</Layout>
+
+<style>
+	.hero {
+		text-align: center;
+		padding: 40px 0 32px;
+	}
+	h1 {
+		margin: 0 auto;
+		max-width: 18ch;
+		font-size: clamp(34px, 6vw, 56px);
+		line-height: 1.12;
+		letter-spacing: -0.02em;
+		text-wrap: balance;
+	}
+	.lead {
+		color: var(--ink-muted);
+		font-size: 20px;
+	}
+	.soon {
+		display: inline-block;
+		background: var(--brand-soft);
+		color: var(--brand-strong);
+		border-radius: 999px;
+		padding: 10px 20px;
+		font-weight: 700;
+		margin: 8px 0;
+	}
+	.stores {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 12px;
+	}
+	.button {
+		background: var(--brand);
+		color: #fff;
+		border-radius: 12px;
+		padding: 12px 20px;
+		font-weight: 700;
+		text-decoration: none;
+	}
+	.small {
+		color: var(--ink-muted);
+		font-size: 14px;
+		margin: 4px 0 0;
+	}
+	.shots {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: clamp(8px, 3vw, 32px);
+	}
+	.shots img {
+		border-radius: clamp(14px, 4vw, 40px);
+		border: 1px solid var(--line);
+		box-shadow: 0 18px 40px rgb(18 22 58 / 0.12);
+		background: var(--surface);
+	}
+	.features {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+		gap: 16px;
+		margin-top: 48px;
+	}
+	.features h2 {
+		margin: 0 0 8px;
+		font-size: 20px;
+	}
+	.features p {
+		margin: 0;
+		color: var(--ink-muted);
+	}
+</style>
