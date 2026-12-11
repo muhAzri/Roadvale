@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import { CONTACT_EMAIL, DEVELOPER, GAME_TITLE } from '../config';
 
-const updated = 'December 10, 2026';
+const updated = 'December 11, 2026';
 const sections = [
 	['who', 'Who we are'],
 	['short', 'The short version'],
@@ -64,7 +64,8 @@ const heading = (id: string) => `${number(id)}. ${sections[number(id) - 1][1]}`;
 			<ul>
 				<li>
 					<strong>Gameplay events</strong>, such as a rental completed, a car bought or an ad watched, with the
-					in-game amounts involved. Used to balance and improve the Game.
+					in-game amounts involved, which screens and sessions happen, and which in-app product was bought and its
+				price. Used to balance and improve the Game.
 				</li>
 				<li>
 					<strong>Crash and error reports</strong>: the error, recent in-game actions, device model and system
@@ -75,8 +76,8 @@ const heading = (id: string) => `${number(id)}. ${sections[number(id) - 1][1]}`;
 					its network requests.
 				</li>
 				<li>
-					<strong>Identifiers and device information</strong>: an app instance identifier, language, country or
-					region derived from your IP address, and, for ads, your device's advertising identifier where you allow
+					<strong>Identifiers and device information</strong>: an app instance identifier, language, approximate location
+				derived from your IP address, how you interact with ads, and, for ads, your device's advertising identifier where you allow
 					it.
 				</li>
 			</ul>
@@ -191,6 +192,24 @@ const heading = (id: string) => `${number(id)}. ${sections[number(id) - 1][1]}`;
 					details that help us find it, and some of it cannot be linked to a person at all.
 				</li>
 			</ul>
+
+			<h3 id="delete">How to delete your data</h3>
+			<ol>
+				<li>In the Game: uninstall it, or clear its data in your device settings. This removes your saved game.</li>
+				<li>
+					Ask us: email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> with the subject "Delete my data",
+					the name of the Game ({GAME_TITLE}), your device model and roughly when you played. We reply within 30
+					days.
+				</li>
+				<li>Advertising: reset or delete your advertising ID (Android), or turn off tracking (iOS and iPadOS).</li>
+				<li>Leaderboard: remove your scores or profile in Google Play Games or Apple Game Center.</li>
+			</ol>
+			<p>
+				Deleted on request: your messages to us, and any analytics or crash data we can match to your device. Data
+				that cannot be matched to you is removed on its normal schedule: crash reports after about 90 days, analytics
+				and performance data after no more than 14 months. Purchase records are kept by Apple or Google under their
+				own rules.
+			</p>
 		</section>
 
 		<section id="children">
